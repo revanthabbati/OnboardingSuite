@@ -8,6 +8,9 @@ import { renderCustomers, renderBoard } from './views/customers.js';
 import { renderCustomer } from './views/customer.js';
 import { renderAdmin } from './views/admin.js';
 
+// Name shown in the footer on every page.
+const FOOTER_NAME = 'Revanth Reddy Abbati';
+
 const ROUTES = [
   { re: /^\/?$/, view: renderDashboard, nav: 'dashboard' },
   { re: /^\/dashboard$/, view: renderDashboard, nav: 'dashboard' },
@@ -64,8 +67,7 @@ function renderNav(active) {
       `<a href="${href}" class="${active === k ? 'on' : ''}" ${active === k ? 'aria-current="page"' : ''}>${icon(ic)}<span>${label}</span>${k === 'customers' && attention ? `<span class="nav-count" title="${attention} at risk or overdue">${attention}</span>` : ''}</a>`,
   ).join('');
   document.getElementById('org-name').textContent = st.settings.orgName;
-  const fname = (st.settings.footerName || '').trim();
-  document.getElementById('app-footer').innerHTML = `<span>OnboardingSuite</span>${fname ? `<span class="dot-sep">·</span><span>Built by <b>${esc(fname)}</b></span>` : ''}<span class="dot-sep">·</span><span>© ${new Date().getFullYear()}</span>`;
+  document.getElementById('app-footer').innerHTML = `<span>OnboardingSuite</span><span class="dot-sep">·</span><span>Built by <b>${FOOTER_NAME}</b></span><span class="dot-sep">·</span><span>© ${new Date().getFullYear()}</span>`;
   document.getElementById('side-user').innerHTML = `<span class="sub">Signed in as</span><b>${esc(st.settings.currentUser)}</b>`;
 }
 

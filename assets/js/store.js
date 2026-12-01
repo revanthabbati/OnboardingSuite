@@ -37,7 +37,6 @@ export function defaultPhases() {
 export function defaultSettings() {
   return {
     orgName: 'Acme Customer Success',
-    footerName: 'Revanth Reddy Abbati', // shown in the fixed footer on every page; editable in Admin → Targets & SLA
     currentUser: 'Alex Morgan',
     targetDays: 45,
     atRiskPct: 80,
@@ -82,6 +81,7 @@ export function load() {
 function normalize(s) {
   const base = emptyState();
   s.settings = { ...base.settings, ...(s.settings || {}) };
+  delete s.settings.footerName; // footer name is no longer a setting
   s.settings.zendesk = { ...base.settings.zendesk, ...(s.settings.zendesk || {}) };
   s.phases = Array.isArray(s.phases) && s.phases.length ? s.phases : base.phases;
   s.customers = Array.isArray(s.customers) ? s.customers : [];
