@@ -29,6 +29,7 @@ function general(el) {
       <h2 class="card-title">Organization</h2>
       <div class="grid-2">
         ${field('Workspace name', `<input name="orgName" value="${esc(s.orgName)}" maxlength="80">`)}
+        ${field('Footer name', `<input name="footerName" value="${esc(s.footerName)}" maxlength="80">`, 'Shown in the footer at the bottom of every page. Leave blank to hide it.')}
         ${field('You are signed in as', `<select name="currentUser">${options([...new Set([...s.csms, s.currentUser])], s.currentUser)}</select>`, 'Used as the author on phase changes, notes and tickets.')}
       </div>
       <h2 class="card-title">Onboarding completion target</h2>
@@ -46,7 +47,7 @@ function general(el) {
     const targetDays = Number(d.targetDays), atRiskPct = Number(d.atRiskPct), stalledDays = Number(d.stalledDays);
     if (!(targetDays >= 1)) return toast('Target days must be at least 1', 'warning');
     if (!(atRiskPct >= 10 && atRiskPct <= 100)) return toast('At-risk threshold must be between 10 and 100', 'warning');
-    store.updateSettings({ orgName: d.orgName.trim() || 'Onboarding', currentUser: d.currentUser, targetDays, atRiskPct, stalledDays: stalledDays || 10, excludePausedFromSla: !!e.target.excludePausedFromSla.checked });
+    store.updateSettings({ orgName: d.orgName.trim() || 'Onboarding', footerName: d.footerName.trim(), currentUser: d.currentUser, targetDays, atRiskPct, stalledDays: stalledDays || 10, excludePausedFromSla: !!e.target.excludePausedFromSla.checked });
     toast('Settings saved');
   });
 }

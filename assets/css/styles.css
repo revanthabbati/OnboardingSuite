@@ -453,3 +453,21 @@ th.sorted { color: var(--text); }
 .step.skipped .step-dot { border-style: dashed; color: var(--muted); }
 .step.skipped .step-label { text-decoration: line-through; }
 .table td:first-child { min-width: 190px; }
+
+/* ---------- fixed footer ---------- */
+:root { --footer-h: 36px; }
+.app-footer {
+  position: fixed; left: 236px; right: 0; bottom: 0; z-index: 30; height: var(--footer-h);
+  display: flex; align-items: center; justify-content: center; gap: 8px; padding: 0 16px;
+  background: var(--surface); border-top: 1px solid var(--border); color: var(--muted); font-size: 12px;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.app-footer b { color: var(--text); font-weight: 600; }
+.app-footer .dot-sep { color: var(--border-strong); }
+#view { padding-bottom: calc(48px + var(--footer-h)); }
+#toasts { bottom: calc(20px + var(--footer-h)); }
+.lane { max-height: calc(100vh - 230px - var(--footer-h)); }
+@media (max-width: 860px) {
+  .app-footer { left: 0; }
+  #view { padding-bottom: calc(40px + var(--footer-h)); }
+}

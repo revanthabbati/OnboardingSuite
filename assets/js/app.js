@@ -48,6 +48,7 @@ function shell() {
       </header>
       <main id="view" tabindex="-1"></main>
     </div>
+    <footer class="app-footer" id="app-footer"></footer>
     <div class="tooltip" id="tip" role="tooltip" hidden></div>`;
 }
 
@@ -63,6 +64,8 @@ function renderNav(active) {
       `<a href="${href}" class="${active === k ? 'on' : ''}" ${active === k ? 'aria-current="page"' : ''}>${icon(ic)}<span>${label}</span>${k === 'customers' && attention ? `<span class="nav-count" title="${attention} at risk or overdue">${attention}</span>` : ''}</a>`,
   ).join('');
   document.getElementById('org-name').textContent = st.settings.orgName;
+  const fname = (st.settings.footerName || '').trim();
+  document.getElementById('app-footer').innerHTML = `<span>OnboardingSuite</span>${fname ? `<span class="dot-sep">·</span><span>Built by <b>${esc(fname)}</b></span>` : ''}<span class="dot-sep">·</span><span>© ${new Date().getFullYear()}</span>`;
   document.getElementById('side-user').innerHTML = `<span class="sub">Signed in as</span><b>${esc(st.settings.currentUser)}</b>`;
 }
 
