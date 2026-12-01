@@ -128,7 +128,7 @@ export function renderDashboard(el, params, query) {
         <div class="card-head"><h2>Needs attention</h2><a class="link" href="#/customers?health=attention">View all</a></div>
         ${
           attention.length
-            ? `<table class="table compact"><thead><tr><th>Customer</th><th>Phase</th><th>In phase</th><th>Target used</th><th>Health</th></tr></thead><tbody>
+            ? `<div class="table-wrap bleed"><table class="table compact"><thead><tr><th>Customer</th><th>Phase</th><th>In phase</th><th>Target used</th><th>Health</th></tr></thead><tbody>
             ${attention
               .map((c) => {
                 const m = mOf(c);
@@ -140,7 +140,7 @@ export function renderDashboard(el, params, query) {
                   <td style="min-width:120px">${progressBar(m.pct, tone)}<span class="sub">${Math.round(m.active)} / ${m.target}d</span></td>
                   <td>${healthBadge(m.health)}</td></tr>`;
               })
-              .join('')}</tbody></table>`
+              .join('')}</tbody></table></div>`
             : `<p class="muted-text pad">Nothing needs attention. Every open onboarding is on track.</p>`
         }
       </div>

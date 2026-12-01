@@ -65,7 +65,7 @@ export function renderCustomer(el, params, query) {
   const z = st.settings.zendesk;
   const zBase = zendeskBase(z.subdomain);
   const tickets = c.tickets.length
-    ? `<table class="table compact"><thead><tr><th>Ticket</th><th>Subject</th><th>Phase</th><th>Status</th><th>Created</th><th></th></tr></thead><tbody>${c.tickets
+    ? `<div class="table-wrap bleed"><table class="table compact"><thead><tr><th>Ticket</th><th>Subject</th><th>Phase</th><th>Status</th><th>Created</th><th></th></tr></thead><tbody>${c.tickets
         .map((t) => {
           const url = t.url || (t.number && zBase ? `${zBase}/agent/tickets/${encodeURIComponent(t.number)}` : '');
           return `<tr><td>${url ? `<a href="${esc(url)}" target="_blank" rel="noopener" class="strong">#${esc(t.number)} ${icon('external', 11)}</a>` : t.number ? `#${esc(t.number)}` : '<span class="sub">draft</span>'}</td>
@@ -74,7 +74,7 @@ export function renderCustomer(el, params, query) {
           <td>${fmtDate(t.createdAt)}<div class="sub">${esc(t.by || '')}</div></td>
           <td class="row-actions"><button class="icon-btn" data-tdel="${t.id}" aria-label="Remove ticket">${icon('trash', 14)}</button></td></tr>`;
         })
-        .join('')}</tbody></table>`
+        .join('')}</tbody></table></div>`
     : `<p class="muted-text pad">No Zendesk tickets linked yet.</p>`;
 
   const openTasks = c.tasks.filter((t) => !t.done).length;
