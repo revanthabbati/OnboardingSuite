@@ -11,6 +11,9 @@ const PRIORITIES = [
   { value: 'critical', label: 'Critical' },
 ];
 
+/** A people list plus the current value, so editing never drops someone removed from Admin lists. */
+const withCurrent = (list = [], cur) => [...new Set([...list, ...(cur ? [cur] : [])])];
+
 export function customerForm(existing, onDone) {
   const st = store.getState();
   const s = st.settings;
@@ -21,7 +24,8 @@ export function customerForm(existing, onDone) {
       ${field('Account / CRM ID', `<input name="accountId" value="${esc(c.accountId)}" maxlength="60">`)}
       ${field('Request received', `<input type="date" name="receivedAt" required data-label="Request received" value="${toInputDate(c.receivedAt)}">`)}
       ${existing ? '' : field('Starting phase', `<select name="phaseId">${options(st.phases.map((p) => ({ value: p.id, label: p.name })), store.firstPhase().id)}</select>`)}
-      ${field('Customer Success Manager', `<select name="csm">${options(s.csms, c.csm, { blank: 'Unassigned' })}</select>`)}
+      ${field('Customer Success Manager (CSM)', `<select name="csm">${options(withCurrent(s.csms, c.csm), c.csm, { blank: 'Unassigned' })}</select>`, 'Owns the relationship and the go-live date.')}
+      ${field('Customer Success Engineer (CSE)', `<select name="cse">${options(withCurrent(s.cses, c.cse), c.cse, { blank: 'Unassigned' })}</select>`, 'Owns setup, configuration and integrations.')}
       ${field('Sales rep', `<select name="salesRep">${options(s.salesReps, c.salesRep, { blank: 'Unassigned' })}</select>`)}
       ${field('Plan', `<select name="plan">${options(s.plans, c.plan, { blank: '—' })}</select>`)}
       ${field('Region', `<select name="region">${options(s.regions, c.region, { blank: '—' })}</select>`)}
@@ -101,7 +105,7 @@ function ticketDescription(c, st) {
   const lines = [
     `Customer: ${c.name}${c.accountId ? ` (${c.accountId})` : ''}`,
     `Plan / Region: ${c.plan || '—'} / ${c.region || '—'}`,
-    `CSM: ${c.csm || '—'}   Sales rep: ${c.salesRep || '—'}`,
+    `CSM: ${c.csm || '—'}   CSE: ${c.cse || '—'}   Sales rep: ${c.salesRep || '—'}`,
     `Primary contact: ${c.contactName || '—'} <${c.contactEmail || '—'}>`,
     '',
     `Current phase: ${m.phase?.name} (for ${fmtDays(m.currentDays)})`,

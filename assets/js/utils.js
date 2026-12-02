@@ -124,3 +124,10 @@ export function contrastText(hex = '#888888') {
   const L = (0.2126 * r + 0.7152 * g + 0.0722 * b) / 255;
   return L > 0.6 ? '#1a1d24' : '#ffffff';
 }
+
+/** Calendar quarter of a date: { key: '2026-3', label: 'Q3 2026', start } — key sorts chronologically. */
+export function quarterOf(iso) {
+  const d = new Date(iso);
+  const q = Math.floor(d.getMonth() / 3) + 1;
+  return { key: `${d.getFullYear()}-${q}`, label: `Q${q} ${d.getFullYear()}`, start: new Date(d.getFullYear(), (q - 1) * 3, 1).getTime() };
+}

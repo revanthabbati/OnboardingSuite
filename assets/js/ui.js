@@ -61,11 +61,11 @@ export function priorityBadge(p) {
   return `<span class="prio prio-${esc(p)}">${esc(map[p] || p)}</span>`;
 }
 
-export function avatar(name, size = 26) {
+export function avatar(name, size = 26, title = name) {
   const ini = (name || '?').split(/\s+/).filter(Boolean).slice(0, 2).map((x) => x[0]).join('').toUpperCase();
   let h = 0;
   for (const ch of name || '') h = (h * 31 + ch.charCodeAt(0)) % 360;
-  return `<span class="avatar" style="--av:${h};width:${size}px;height:${size}px" title="${esc(name)}">${esc(ini)}</span>`;
+  return `<span class="avatar" style="--av:${h};width:${size}px;height:${size}px" title="${esc(title)}">${esc(ini)}</span>`;
 }
 
 export function progressBar(pct, tone = 'accent') {

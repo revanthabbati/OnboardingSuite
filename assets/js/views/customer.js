@@ -167,6 +167,7 @@ export function renderCustomer(el, params, query) {
           <h2 class="card-title">Details</h2>
           <dl class="dl">
             <dt>CSM</dt><dd>${c.csm ? `${avatar(c.csm, 20)} ${esc(c.csm)}` : '—'}</dd>
+            <dt>CSE</dt><dd>${c.cse ? `${avatar(c.cse, 20)} ${esc(c.cse)}` : '—'}</dd>
             <dt>Sales rep</dt><dd>${esc(c.salesRep || '—')}</dd>
             <dt>Contact</dt><dd>${esc(c.contactName || '—')}${c.contactEmail ? `<br><a href="mailto:${esc(c.contactEmail)}">${esc(c.contactEmail)}</a>` : ''}</dd>
             <dt>Received</dt><dd>${fmtDate(c.receivedAt)} <span class="sub">(${relTime(c.receivedAt)})</span></dd>

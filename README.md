@@ -8,8 +8,8 @@ Customer onboarding tracking and management — from the moment a request is rec
 
 | Area | Capabilities |
 |---|---|
-| **Dashboard** | KPIs (in onboarding, on track, at risk, overdue, blocked/paused, live in last 30 days, median time to live, on-time go-live rate), needs-attention list, open onboardings by phase, go-lives and new requests per month, aging buckets, average time in phase vs target, recent activity. Filter by CSM. |
-| **Customers** | Searchable, filterable, sortable list with current phase, days in phase, target go-live, % of target used and health. CSV export. |
+| **Dashboard** | Customizable: choose which KPI cards and widgets to show, their order and width (Customize button). Widgets include needs attention, status distribution donut, open onboardings by phase, active load by CSE and by CSM, customers and go-lives by quarter, monthly go-lives and new requests, aging, average time in phase vs target, and recent activity. Filter by CSM and CSE. |
+| **Customers** | Switch between a table view and a card grid view (remembered per browser). Search, filter by phase, health, CSM, CSE and quarter received, sort, and export CSV. |
 | **Status board** | Kanban by phase — drag a card to another column to change its phase. |
 | **Customer timeline** | Phase stepper, SLA panel (active vs paused days against target), time-per-phase strip, full phase history with who/when/comment, undo last change, tasks, notes, and linked Zendesk tickets. |
 | **Zendesk** | Create a ticket pre-filled with the customer's details, current phase and history. Ticket numbers are logged on the customer's timeline with status. |
@@ -26,6 +26,9 @@ Terminal failure: Failed to Launch.
 - **Target** = customer's own target if set, otherwise the global target (Admin → Targets & SLA).
 - **On track** below the at-risk threshold · **At risk** at or above it · **Overdue** past target · **Paused** while in a pausing phase · **Live on time / Live (late)** · **Failed to launch**.
 - **Stalled** = in the same phase longer than the configured number of days.
+
+### Roles
+Each onboarding has a **CSM** (Customer Success Manager — owns the relationship and go-live date) and a **CSE** (Customer Success Engineer — owns setup, configuration and integrations). Manage both lists in Admin → Team & lists.
 
 ## Zendesk integration
 - **Default mode (no setup):** enter your Zendesk subdomain in Admin → Zendesk. *Create Zendesk ticket* copies the ticket text and opens `https://<subdomain>.zendesk.com/agent/tickets/new`; paste, submit, then type the ticket number to log it.

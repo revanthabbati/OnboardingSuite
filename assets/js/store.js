@@ -43,7 +43,9 @@ export function defaultSettings() {
     stalledDays: 10,
     excludePausedFromSla: true,
     csms: ['Alex Morgan', 'Priya Shah', 'Diego Ramos', 'Hannah Lee'],
+    cses: ['Harsha Varma', 'Nikhil Rao', 'Emma Wilson'],
     salesReps: ['Jordan Blake', 'Sam Carter', 'Maya Chen'],
+    dashboard: defaultDashboard(),
     plans: ['Starter', 'Professional', 'Enterprise'],
     regions: ['North America', 'EMEA', 'APAC', 'LATAM'],
     zendesk: {
@@ -56,6 +58,27 @@ export function defaultSettings() {
       groupId: '',
     },
   };
+}
+
+/** Dashboard layout: ordered KPI ids and ordered widgets ({ id, size: 1 | 2 | 3 columns }). */
+export function defaultDashboard() {
+  return {
+    kpis: ['open', 'onTrack', 'atRisk', 'overdue', 'blocked', 'live30', 'medianLive', 'onTime'],
+    widgets: [
+      { id: 'attention', size: 2 },
+      { id: 'statusDonut', size: 1 },
+      { id: 'byPhase', size: 1 },
+      { id: 'loadCse', size: 1 },
+      { id: 'byQuarter', size: 1 },
+      { id: 'phaseDurations', size: 2 },
+      { id: 'activity', size: 1 },
+    ],
+  };
+}
+
+export function saveDashboard(layout) {
+  state.settings.dashboard = layout;
+  commit();
 }
 
 function emptyState() {
@@ -83,6 +106,8 @@ function normalize(s) {
   s.settings = { ...base.settings, ...(s.settings || {}) };
   delete s.settings.footerName; // footer name is no longer a setting
   s.settings.zendesk = { ...base.settings.zendesk, ...(s.settings.zendesk || {}) };
+  const d = s.settings.dashboard;
+  if (!d || !Array.isArray(d.kpis) || !Array.isArray(d.widgets)) s.settings.dashboard = defaultDashboard();
   s.phases = Array.isArray(s.phases) && s.phases.length ? s.phases : base.phases;
   s.customers = Array.isArray(s.customers) ? s.customers : [];
   s.customers.forEach((c) => {
@@ -129,6 +154,7 @@ export function createCustomer(data) {
     plan: data.plan || '',
     region: data.region || '',
     csm: data.csm || '',
+    cse: data.cse || '',
     salesRep: data.salesRep || '',
     contactName: data.contactName || '',
     contactEmail: data.contactEmail || '',
@@ -344,6 +370,7 @@ function seedDemo(s) {
   const iso = (daysAgo) => new Date(now - daysAgo * DAY).toISOString();
   const csm = s.settings.csms;
   const reps = s.settings.salesReps;
+  const cses = s.settings.cses || [];
   // [name, plan, region, priority, arr, receivedDaysAgo, [[phase, daysAfterReceived], ...]]
   const demo = [
     ['Northwind Logistics', 'Enterprise', 'North America', 'high', 120000, 62, [['Kick-off Call', 2], ['Instance & Logins', 6], ['Feature Enablement', 9], ['Training Scheduled', 15], ['Integrations', 21], ['Monitoring', 38], ['Go Live', 44]]],
@@ -364,6 +391,10 @@ function seedDemo(s) {
     ['Polar Water Delivery', 'Professional', 'EMEA', 'medium', 33000, 120, [['Kick-off Call', 3], ['Instance & Logins', 7], ['Feature Enablement', 12], ['Training Scheduled', 20], ['Integrations', 30], ['Monitoring', 48], ['Go Live', 55]]],
     ['Canyon Outdoor Gear', 'Enterprise', 'APAC', 'high', 132000, 24, [['Kick-off Call', 2], ['Instance & Logins', 6], ['Feature Enablement', 11], ['Need Sales Confirmation', 18]]],
     ['Maple & Co. Interiors', 'Professional', 'North America', 'medium', 28000, 150, [['Kick-off Call', 2], ['Instance & Logins', 6], ['Feature Enablement', 10], ['Training Scheduled', 17], ['Monitoring', 28], ['Go Live', 35]]],
+    ['Keystone Appliance Group', 'Enterprise', 'North America', 'high', 160000, 215, [['Kick-off Call', 2], ['Instance & Logins', 6], ['Feature Enablement', 11], ['Training Scheduled', 19], ['Integrations', 26], ['Monitoring', 44], ['Go Live', 52]]],
+    ['Driftwood Home Goods', 'Starter', 'EMEA', 'low', 10000, 290, [['Kick-off Call', 2], ['Instance & Logins', 4], ['Feature Enablement', 7], ['Training Scheduled', 11], ['Go Live', 18]]],
+    ['Granite Peak Builders', 'Professional', 'North America', 'medium', 38000, 340, [['Kick-off Call', 3], ['Instance & Logins', 7], ['Feature Enablement', 12], ['Training Scheduled', 20], ['Integrations', 27], ['Monitoring', 41], ['Go Live', 47]]],
+    ['Sunrise Office Furniture', 'Professional', 'APAC', 'medium', 31000, 410, [['Kick-off Call', 2], ['Instance & Logins', 9], ['Customer Paused', 15], ['Feature Enablement', 40], ['Training Scheduled', 46], ['Go Live', 58]]],
   ];
   const comments = {
     'Kick-off Call': 'Kick-off scheduled with customer stakeholders',
@@ -392,7 +423,7 @@ function seedDemo(s) {
     const slug = name.toLowerCase().replace(/[^a-z]+/g, '');
     const c = {
       id: uid('cus'), name, accountId: `ACC-${1040 + i}`, plan, region, priority, arr,
-      csm: csm[i % csm.length], salesRep: reps[i % reps.length],
+      csm: csm[i % csm.length], cse: cses.length ? cses[(i * 2 + 1) % cses.length] : '', salesRep: reps[i % reps.length],
       contactName: ['Taylor Reed', 'Morgan Diaz', 'Casey Brooks', 'Jamie Patel', 'Riley Nguyen'][i % 5],
       contactEmail: `ops@${slug.slice(0, 14)}.example.com`,
       targetDays: plan === 'Enterprise' ? 60 : plan === 'Starter' ? 21 : null,

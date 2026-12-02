@@ -29,7 +29,7 @@ function general(el) {
       <h2 class="card-title">Organization</h2>
       <div class="grid-2">
         ${field('Workspace name', `<input name="orgName" value="${esc(s.orgName)}" maxlength="80">`)}
-        ${field('You are signed in as', `<select name="currentUser">${options([...new Set([...s.csms, s.currentUser])], s.currentUser)}</select>`, 'Used as the author on phase changes, notes and tickets.')}
+        ${field('You are signed in as', `<select name="currentUser">${options([...new Set([...s.csms, ...s.cses, s.currentUser])], s.currentUser)}</select>`, 'Used as the author on phase changes, notes and tickets.')}
       </div>
       <h2 class="card-title">Onboarding completion target</h2>
       <div class="grid-3">
@@ -144,7 +144,8 @@ function phaseForm(p) {
 function team(el) {
   const s = store.getState().settings;
   const lists = [
-    ['csms', 'Customer Success Managers', 'One per line. Used for ownership and the “signed in as” user.'],
+    ['csms', 'Customer Success Managers (CSM)', 'One per line. Own the customer relationship and go-live date.'],
+    ['cses', 'Customer Success Engineers (CSE)', 'One per line. Own setup, configuration and integrations.'],
     ['salesReps', 'Sales reps', 'Used for sales handoff and “Pending at Sales” follow-ups.'],
     ['plans', 'Plans / packages', ''],
     ['regions', 'Regions', ''],
@@ -158,7 +159,7 @@ function team(el) {
     const patch = {};
     lists.forEach(([k]) => (patch[k] = [...new Set(d[k].split('\n').map((x) => x.trim()).filter(Boolean))]));
     if (!patch.csms.length) return toast('Add at least one CSM', 'warning');
-    if (!patch.csms.includes(s.currentUser)) patch.currentUser = patch.csms[0];
+    if (![...patch.csms, ...patch.cses].includes(s.currentUser)) patch.currentUser = patch.csms[0];
     store.updateSettings(patch);
     toast('Lists saved');
   });
